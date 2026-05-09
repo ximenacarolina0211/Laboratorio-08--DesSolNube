@@ -1,0 +1,44 @@
+{
+  "name": "techstore",
+  "version": "1.0.0",
+  "description": "Sistema de gestión de inventario con autenticación y control de acceso",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "setup": "node scripts/setup-sqlite.js",
+    "setup-mysql": "node scripts/setup.js",
+    "setup-db": "mysql -u root -p < database/setup.sql",
+    "seed": "mysql -u root -p techstore_db < database/seed.sql",
+    "test-scenarios": "node scripts/test-scenarios.js"
+  },
+  "keywords": [
+    "inventory",
+    "authentication",
+    "rbac",
+    "abac",
+    "mfa",
+    "security"
+  ],
+  "author": "TechStore Team",
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-rate-limit": "^7.1.5",
+    "express-validator": "^7.0.1",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.6.5",
+    "nodemailer": "^6.9.7",
+    "speakeasy": "^2.0.0",
+    "sqlite3": "^6.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14",
+    "supertest": "^7.2.2"
+  }
+}
